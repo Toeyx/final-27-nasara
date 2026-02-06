@@ -8,54 +8,57 @@ import {
 } from "react-native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 
-type Car = {
-  brand: string;
-  model: string;
-  year: string;
-  description: string;
+type Character = {
+  name: string;
+  role: string;
+  bounty: string;
+  devilFruit: string;
 };
 
 export default function ListScreen() {
-  const [allCars, setAllCars] = useState<Car[]>([]);
+  const [characters, setCharacters] = useState<Character[]>([]);
 
   useEffect(() => {
-    loadCars();
-  }, [allCars]);
+    loadCharacters();
+  }, [characters]);
 
-  async function loadCars() {
-    const data = await AsyncStorage.getItem("cars");
+  async function loadCharacters() {
+    const data = await AsyncStorage.getItem("onepiece");
     if (data) {
-      setAllCars(JSON.parse(data));
+      setCharacters(JSON.parse(data));
     }
   }
 
-  async function removeCar(index: number) {
-    const newCars = allCars.filter((_, i) => i !== index);
-    setAllCars(newCars);
-    await AsyncStorage.setItem("cars", JSON.stringify(newCars));
+  async function removeCharacter(index: number) {
+    const newList = characters.filter((_, i) => i !== index);
+    setCharacters(newList);
+    await AsyncStorage.setItem("onepiece", JSON.stringify(newList));
   }
 
   return (
     <View style={styles.container}>
-      <Text style={styles.headerTitle}>🚘 รายการรถทั้งหมด</Text>
+      <Text style={styles.headerTitle}>รายชื่อตัวละคร One Piece ☠️</Text>
 
       <FlatList
-        data={allCars}
+        data={characters}
         keyExtractor={(_, i) => i.toString()}
         renderItem={({ item, index }) => (
           <View style={styles.card}>
-            <Text style={styles.brand}>{item.brand}</Text>
-            <Text style={styles.year}>{item.year}</Text>
-            <Text style={styles.model}>{item.model}</Text>
-            <Text style={styles.description}>{item.description}</Text>
+            <View style={styles.cardTop}>
+              <Text style={styles.name}>{item.name}</Text>
+              <Text style={styles.bounty}>{item.bounty}</Text>
+            </View>
 
-            <TouchableOpacity onPress={() => removeCar(index)}>
-              <Text style={styles.deleteText}>ลบรายการ</Text>
+            <Text style={styles.role}>{item.role}</Text>
+            <Text style={styles.devilFruit}>{item.devilFruit}</Text>
+
+            <TouchableOpacity onPress={() => removeCharacter(index)}>
+              <Text style={styles.deleteText}>ลบตัวละคร</Text>
             </TouchableOpacity>
           </View>
         )}
         ListEmptyComponent={
-          <Text style={styles.empty}>ยังไม่มีข้อมูลรถ 🚗</Text>
+          <Text style={styles.empty}>ยังไม่มีตัวละคร 🏴‍☠️</Text>
         }
         showsVerticalScrollIndicator={false}
       />
@@ -67,68 +70,69 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     padding: 20,
-    backgroundColor: "#0E0F13",
+    backgroundColor: "#F5F7FB",
   },
 
   headerTitle: {
-    fontSize: 28,
+    fontSize: 30,
     fontWeight: "900",
-    color: "#FFFFFF",
-    marginBottom: 20,
-    letterSpacing: 1,
+    color: "#1E3A8A",
+    marginBottom: 18,
   },
 
   card: {
-    backgroundColor: "#161821",
+    backgroundColor: "#FFFFFF",
     padding: 20,
     borderRadius: 22,
     marginBottom: 16,
-    borderWidth: 1,
-    borderColor: "#2A2D3A",
+    shadowColor: "#1E40AF",
+    shadowOffset: { width: 0, height: 10 },
+    shadowOpacity: 0.12,
+    shadowRadius: 18,
+    elevation: 6,
   },
 
-  cardHeader: {
+  cardTop: {
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "center",
   },
 
-  brand: {
+  name: {
     fontSize: 18,
-    fontWeight: "800",
-    color: "#4D5BFF",
-    letterSpacing: 0.5,
+    fontWeight: "900",
+    color: "#2563EB",
   },
 
-  year: {
+  bounty: {
     fontSize: 14,
-    fontWeight: "700",
-    color: "#A0A4FF",
+    fontWeight: "800",
+    color: "#64748B",
   },
 
-  model: {
+  role: {
     fontSize: 20,
     fontWeight: "700",
-    color: "#FFFFFF",
-    marginTop: 6,
+    color: "#0F172A",
+    marginTop: 8,
   },
 
-  description: {
-    color: "#B5B7C5",
-    marginTop: 8,
+  devilFruit: {
+    color: "#475569",
+    marginTop: 6,
     lineHeight: 20,
   },
 
   deleteText: {
-    color: "#FF5C5C",
+    color: "#EF4444",
     marginTop: 14,
-    fontWeight: "700",
+    fontWeight: "800",
     textAlign: "right",
   },
 
   empty: {
     textAlign: "center",
-    color: "#777",
+    color: "#94A3B8",
     marginTop: 60,
     fontSize: 16,
   },
